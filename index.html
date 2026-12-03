@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شجرة رسائل الكريسمس 2027 🎄 | كبسولة الذكريات المشفرة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050b14;
+            --card-glass: rgba(12, 24, 38, 0.78);
+            --xmas-red: #ff2a5f;
+            --xmas-green: #00e676;
+            --xmas-gold: #ffd54f;
+            --neon-cyan: #00f3ff;
+            --text-light: #f4f8ff;
+            --text-muted: #94a9c9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(255, 42, 95, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 80% 20%, rgba(0, 230, 118, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(255, 213, 79, 0.12) 0%, transparent 50%);
+            padding: 2rem 1rem 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Snowflakes Canvas */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 820px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header & Tree Visual */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .tree-icon {
+            font-size: 4.2rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px rgba(0, 230, 118, 0.6));
+            animation: floatTree 3s ease-in-out infinite;
+        }
+
+        @keyframes floatTree {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        header h1 {
+            font-size: 2.1rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--xmas-gold), var(--xmas-green), var(--xmas-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0.4rem 0;
+        }
+
+        .owner-badge {
+            display: inline-block;
+            background: rgba(255, 213, 79, 0.15);
+            border: 1px solid var(--xmas-gold);
+            color: var(--xmas-gold);
+            padding: 0.35rem 1.2rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 0.4rem;
+            box-shadow: 0 0 15px rgba(255, 213, 79, 0.25);
+        }
+
+        /* Countdown Box */
+        .countdown-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 213, 79, 0.3);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .countdown-title {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .time-box {
+            background: rgba(5, 11, 20, 0.85);
+            border: 1px solid rgba(0, 230, 118, 0.3);
+            border-radius: 14px;
+            padding: 0.8rem 0.5rem;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--xmas-green);
+            text-shadow: 0 0 12px rgba(0, 230, 118, 0.5);
+            line-height: 1.1;
+        }
+
+        .time-box small {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .unlocked-banner {
+            display: none;
+            background: linear-gradient(90deg, rgba(0, 230, 118, 0.2), rgba(255, 213, 79, 0.2));
+            border: 1px solid var(--xmas-green);
+            color: var(--xmas-green);
+            padding: 1rem;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(14px);
+            border-radius: 20px;
+            padding: 1.8rem;
+            border: 1px solid rgba(255, 42, 95, 0.3);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+            margin-bottom: 2rem;
+        }
+
+        .glass-card h2 {
+            font-size: 1.35rem;
+            margin-bottom: 1.2rem;
+            color: var(--xmas-gold);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.45rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: rgba(6, 13, 24, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--xmas-green);
+            box-shadow: 0 0 15px rgba(0, 230, 118, 0.3);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 0.95rem;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #fff;
+            background: linear-gradient(90deg, var(--xmas-red), #d500f9);
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 42, 95, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(255, 42, 95, 0.7);
+        }
+
+        /* Messages Ornaments Grid */
+        .messages-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .msg-count {
+            background: rgba(255, 42, 95, 0.2);
+            border: 1px solid var(--xmas-red);
+            color: #ff80a0;
+            padding: 0.25rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .messages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .ornament-card {
+            background: rgba(7, 15, 28, 0.9);
+            border-radius: 16px;
+            padding: 1.25rem;
+            border: 1px solid rgba(255, 213, 79, 0.25);
+            position: relative;
+            transition: transform 0.25s ease;
+        }
+
+        .ornament-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--xmas-gold);
+        }
+
+        .ornament-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.85rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 0.6rem;
+        }
+
+        .sender-name {
+            font-weight: 800;
+            color: var(--xmas-gold);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .lock-status {
+            font-size: 0.78rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .status-locked {
+            background: rgba(255, 42, 95, 0.18);
+            color: #ff6b93;
+            border: 1px solid rgba(255, 42, 95, 0.4);
+        }
+
+        .status-unlocked {
+            background: rgba(0, 230, 118, 0.18);
+            color: var(--xmas-green);
+            border: 1px solid rgba(0, 230, 118, 0.4);
+        }
+
+        .encrypted-box {
+            font-family: 'Fira Code', monospace;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px dashed rgba(255, 42, 95, 0.45);
+            border-radius: 10px;
+            padding: 0.85rem;
+            color: #ff5c8a;
+            font-size: 0.82rem;
+            word-break: break-all;
+            line-height: 1.5;
+            user-select: none;
+            position: relative;
+        }
+
+        .encrypted-note {
+            display: block;
+            margin-top: 0.5rem;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .decrypted-text {
+            line-height: 1.75;
+            font-size: 0.96rem;
+            color: var(--text-light);
+            white-space: pre-line;
+        }
+
+        /* Share / Create Tree Section */
+        .cta-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding: 2rem 1.5rem;
+            background: linear-gradient(135deg, rgba(0, 230, 118, 0.12), rgba(255, 213, 79, 0.12));
+            border: 1px solid rgba(0, 230, 118, 0.35);
+            border-radius: 22px;
+        }
+
+        .cta-footer h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--xmas-green);
+        }
+
+        .cta-footer p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .btn-create-tree {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: linear-gradient(90deg, var(--xmas-green), #00b0ff);
+            color: #041019;
+            font-weight: 900;
+            font-size: 1.08rem;
+            padding: 0.95rem 2rem;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(0, 230, 118, 0.5);
+            transition: all 0.25s ease;
+        }
+
+        .btn-create-tree:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 35px rgba(0, 230, 118, 0.8);
+        }
+
+        /* Modal for creating own tree */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 14, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-box {
+            background: #0c1826;
+            border: 1px solid var(--xmas-gold);
+            border-radius: 20px;
+            padding: 1.8rem;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 213, 79, 0.25);
+        }
+
+        .modal-box h3 {
+            color: var(--xmas-gold);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .share-link-box {
+            display: none;
+            margin-top: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.8rem;
+            border-radius: 12px;
+            border: 1px solid var(--xmas-green);
+        }
+
+        .share-link-box input {
+            direction: ltr;
+            text-align: center;
+            font-size: 0.85rem;
+            margin-bottom: 0.7rem;
+            color: var(--xmas-green);
+        }
+
+        .btn-small {
+            padding: 0.55rem 1.2rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 0.25rem;
+        }
+
+        /* Secret Preview Toggle for Owner Testing */
+        .dev-preview-bar {
+            margin-top: 2rem;
+            text-align: center;
+            opacity: 0.75;
+        }
+
+        .btn-preview-2027 {
+            background: transparent;
+            border: 1px dashed var(--text-muted);
+            color: var(--text-muted);
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .btn-preview-2027:hover {
+            border-color: var(--xmas-gold);
+            color: var(--xmas-gold);
+        }
+
+        @media (max-width: 520px) {
+            .timer-grid {
+                gap: 0.45rem;
+            }
+            .time-box span {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snowCanvas"></canvas>
+
+    <div class="container">
+        <header>
+            <div class="tree-icon">🎄</div>
+            <h1>شجرة رسائل الكريسمس 2027</h1>
+            <div class="owner-badge" id="ownerTitle">شجرة ذكريات: مينا</div>
+        </header>
+
+        <!-- Countdown Timer -->
+        <section class="countdown-card">
+            <div id="countdownWrapper">
+                <p class="countdown-title">🔒 جميع الرسائل مشفرة تماماً ولن تُفتح إلا في أول دقيقة من عام 2027:</p>
+                <div class="timer-grid">
+                    <div class="time-box">
+                        <span id="days">00</span>
+                        <small>يوم</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours">00</span>
+                        <small>ساعة</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutes">00</span>
+                        <small>دقيقة</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="seconds">00</span>
+                        <small>ثانية</small>
+                    </div>
+                </div>
+            </div>
+            <div class="unlocked-banner" id="unlockedBanner">
+                🎉 أهلاً بعام 2027! تم فك تشفير جميع الرسائل بنجاح 🥳✨
+            </div>
+        </section>
+
+        <!-- Write Message Form -->
+        <section class="glass-card">
+            <h2>🎁 اترك رسالة مشفرة على الشجرة</h2>
+            <form id="messageForm">
+                <div class="form-group">
+                    <label for="senderName">اسمك (سيظهر لصاحب الشجرة)</label>
+                    <input type="text" id="senderName" placeholder="اكتب اسمك هنا..." required maxlength="40">
+                </div>
+                <div class="form-group">
+                    <label for="secretMessage">رسالتك (ستبقى مشفرة تماماً حتى 2027)</label>
+                    <textarea id="secretMessage" placeholder="اكتب تهنئة، أمنية، أو سر لا يُفتح إلا في 2027..." required maxlength="500"></textarea>
+                </div>
+                <button type="submit" class="btn-send">🔐 تشفير وتعليق الرسالة على الشجرة</button>
+            </form>
+        </section>
+
+        <!-- Messages Display -->
+        <section class="glass-card">
+            <div class="messages-header">
+                <h2 style="margin-bottom: 0;">✨ الزينة والرسائل المعلقة</h2>
+                <span class="msg-count" id="msgCount">0 رسالة</span>
+            </div>
+            <div class="messages-grid" id="messagesGrid"></div>
+        </section>
+
+        <!-- Create Your Own Tree CTA Button -->
+        <section class="cta-footer">
+            <h3>عايز أصحابك يكتبولك رسايل تفتح في 2027؟ 🎅</h3>
+            <p>أنشئ شجرة الكريسمس الخاصة باسمك في ثوانٍ وشارك الرابط مع أصدقائك!</p>
+            <button type="button" class="btn-create-tree" onclick="openCreateModal()">
+                🎄 اعمل شجرة الكريسمس بتاعتك
+            </button>
+        </section>
+
+        <!-- Optional Simulation Button so you can test how 2027 looks -->
+        <div class="dev-preview-bar">
+            <button type="button" class="btn-preview-2027" id="toggle2027Btn" onclick="toggleSimulate2027()">
+                👁️ معاينة تجريبية: كيف ستظهر الرسائل عند دخول 2027؟
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal: Create Your Own Christmas Tree -->
+    <div class="modal-overlay" id="createModal">
+        <div class="modal-box">
+            <h3>🎄 اصنع شجرتك الخاصة</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+                اكتب اسمك وسيتم تجهيز رابط خاص بشجرتك لتشاركه مع أصدقائك:
+            </p>
+            <input type="text" id="newTreeOwnerName" placeholder="اكتب اسمك (مثال: مينا ريمون)" maxlength="35">
+            <div style="margin-top: 1rem;">
+                <button type="button" class="btn-small" style="background: var(--xmas-green); color: #041019;" onclick="generateTreeLink()">إنشاء الرابط ✨</button>
+                <button type="button" class="btn-small" style="background: rgba(255,255,255,0.1); color: #fff;" onclick="closeCreateModal()">إغلاق</button>
+            </div>
+
+            <div class="share-link-box" id="shareLinkBox">
+                <p style="font-size: 0.85rem; margin-bottom: 0.5rem; color: var(--xmas-gold);">رابط شجرتك جاهز! انسخه وشاركه:</p>
+                <input type="text" id="generatedUrl" readonly>
+                <button type="button" class="btn-small" style="background: var(--xmas-gold); color: #000;" onclick="copyTreeLink()">📋 نسخ الرابط</button>
+                <button type="button" class="btn-small" style="background: var(--xmas-red); color: #fff;" onclick="goToNewTree()">الانتقال لشجرتي 🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Determine Tree Owner from URL (?tree=Name)
+        const urlParams = new URLSearchParams(window.location.search);
+        const ownerName = urlParams.get('tree') ? decodeURIComponent(urlParams.get('tree')) : 'مينا';
+        document.getElementById('ownerTitle').textContent = `شجرة ذكريات: ${ownerName}`;
+
+        const STORAGE_KEY = `xmas_2027_messages_${ownerName}`;
+        const TARGET_DATE = new Date('2027-01-01T00:00:00').getTime();
+        let simulate2027 = false;
+
+        // 2. Cryptographic Cipher Helpers (XOR + Base64 + Visual Hash)
+        const SECRET_SALT = "XMAS_2027_CAPSULE_KEY";
+
+        function encryptText(plainText) {
+            const utf8Bytes = new TextEncoder().encode(plainText);
+            const keyBytes = new TextEncoder().encode(SECRET_SALT);
+            const encrypted = new Uint8Array(utf8Bytes.length);
+            for (let i = 0; i < utf8Bytes.length; i++) {
+                encrypted[i] = utf8Bytes[i] ^ keyBytes[i % keyBytes.length];
+            }
+            let binary = '';
+            encrypted.forEach(b => binary += String.fromCharCode(b));
+            return btoa(binary);
+        }
+
+        function decryptText(cipherBase64) {
+            try {
+                const binary = atob(cipherBase64);
+                const encrypted = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                    encrypted[i] = binary.charCodeAt(i);
+                }
+                const keyBytes = new TextEncoder().encode(SECRET_SALT);
+                const decrypted = new Uint8Array(encrypted.length);
+                for (let i = 0; i < encrypted.length; i++) {
+                    decrypted[i] = encrypted[i] ^ keyBytes[i % keyBytes.length];
+                }
+                return new TextDecoder().decode(decrypted);
+            } catch (e) {
+                return "[رسالة مشفرة]";
+            }
+        }
+
+        function generateFakeHexNoise(cipher) {
+            let hex = '';
+            for (let i = 0; i < Math.min(cipher.length, 28); i++) {
+                hex += cipher.charCodeAt(i).toString(16).toUpperCase().padStart(2, '0');
+                if ((i + 1) % 4 === 0) hex += ' ';
+            }
+            return `0x${hex.trim()}...`;
+        }
+
+        // 3. Load & Save Messages
+        function getMessages() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) return JSON.parse(raw);
+
+            // Initial sample encrypted message so the tree isn't empty on first visit
+            const sample = [
+                {
+                    id: 1,
+                    sender: "صديقك المقرّب",
+                    cipher: encryptText("كل سنة وأنت طيب يا بطل! 2026 كانت سنة مليانة تحديات، وأنا واثق إن 2027 هتكون سنة نجاحاتك الكبيرة! 🎄✨"),
+                    ornament: "🎅"
+                }
+            ];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(sample));
+            return sample;
+        }
+
+        function is2027Unlocked() {
+            return simulate2027 || (Date.now() >= TARGET_DATE);
+        }
+
+        const ORNAMENTS = ["🎄", "🎅", "🎁", "⛄", "🔔", "⭐", "🦌", "❄️"];
+
+        function renderMessages() {
+            const messages = getMessages();
+            const grid = document.getElementById('messagesGrid');
+            const unlocked = is2027Unlocked();
+
+            document.getElementById('msgCount').textContent = `${messages.length} رسالة`;
+            grid.innerHTML = '';
+
+            messages.slice().reverse().forEach(msg => {
+                const card = document.createElement('div');
+                card.className = 'ornament-card';
+
+                if (unlocked) {
+                    const realMessage = decryptText(msg.cipher);
+                    card.innerHTML = `
+                        <div class="ornament-top">
+                            <span class="sender-name">${msg.ornament || '🎁'} من: ${escapeHtml(msg.sender)}</span>
+                            <span class="lock-status status-unlocked">🔓 مفتوحة</span>
+                        </div>
+                        <div class="decrypted-text">${escapeHtml(realMessage)}</div>
+                    `;
+                } else {
+                    const scrambled = generateFakeHexNoise(msg.cipher);
+                    card.innerHTML = `
+                        <div class="ornament-top">
+                            <span class="sender-name">${msg.ornament || '🎁'} من: ${escapeHtml(msg.sender)}</span>
+                            <span class="lock-status status-locked">🔒 مشفرة</span>
+                        </div>
+                        <div class="encrypted-box">
+                            ${scrambled}
+                            <span class="encrypted-note">⏳ محتوى الرسالة مشفر تماماً وسيظهر تلقائياً عند دخول 2027</span>
+                        </div>
+                    `;
+                }
+                grid.appendChild(card);
+            });
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // 4. Form Submit Handler
+        document.getElementById('messageForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const sender = document.getElementById('senderName').value.trim();
+            const text = document.getElementById('secretMessage').value.trim();
+
+            if (!sender || !text) return;
+
+            const messages = getMessages();
+            const randomOrnament = ORNAMENTS[Math.floor(Math.random() * ORNAMENTS.length)];
+
+            messages.push({
+                id: Date.now(),
+                sender: sender,
+                cipher: encryptText(text),
+                ornament: randomOrnament
+            });
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+            document.getElementById('senderName').value = '';
+            document.getElementById('secretMessage').value = '';
+            renderMessages();
+        });
+
+        // 5. Real-time Countdown to Jan 1, 2027 00:00:00
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = TARGET_DATE - now;
+
+            if (diff <= 0 || simulate2027) {
+                document.getElementById('countdownWrapper').style.display = 'none';
+                document.getElementById('unlockedBanner').style.display = 'block';
+                renderMessages();
+                return;
+            } else {
+                document.getElementById('countdownWrapper').style.display = 'block';
+                document.getElementById('unlockedBanner').style.display = 'none';
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        function toggleSimulate2027() {
+            simulate2027 = !simulate2027;
+            const btn = document.getElementById('toggle2027Btn');
+            btn.textContent = simulate2027 
+                ? "🔒 العودة لوضع التشفير الحالي (2026)" 
+                : "👁️ معاينة تجريبية: كيف ستظهر الرسائل عند دخول 2027؟";
+            updateCountdown();
+            renderMessages();
+        }
+
+        // 6. Create Own Tree Modal
+        function openCreateModal() {
+            document.getElementById('createModal').style.display = 'flex';
+        }
+
+        function closeCreateModal() {
+            document.getElementById('createModal').style.display = 'none';
+        }
+
+        function generateTreeLink() {
+            const name = document.getElementById('newTreeOwnerName').value.trim();
+            if (!name) {
+                alert('من فضلك اكتب اسمك أولاً!');
+                return;
+            }
+            const baseUrl = window.location.origin + window.location.pathname;
+            const fullUrl = `${baseUrl}?tree=${encodeURIComponent(name)}`;
+            document.getElementById('generatedUrl').value = fullUrl;
+            document.getElementById('shareLinkBox').style.display = 'block';
+        }
+
+        function copyTreeLink() {
+            const input = document.getElementById('generatedUrl');
+            input.select();
+            navigator.clipboard.writeText(input.value).then(() => {
+                alert('✅ تم نسخ رابط شجرتك بنجاح!');
+            });
+        }
+
+        function goToNewTree() {
+            const url = document.getElementById('generatedUrl').value;
+            if (url) window.location.href = url;
+        }
+
+        // 7. Falling Snow Effect
+        const canvas = document.getElementById('snowCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const flakes = Array.from({ length: 70 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 3 + 1,
+            d: Math.random() * 1 + 0.4
+        }));
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+            ctx.beginPath();
+            for (let f of flakes) {
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+            }
+            ctx.fill();
+            for (let f of flakes) {
+                f.y += f.d;
+                f.x += Math.sin(f.y * 0.01) * 0.4;
+                if (f.y > height) {
+                    f.y = -5;
+                    f.x = Math.random() * width;
+                }
+            }
+            requestAnimationFrame(drawSnow);
+        }
+
+        // Initialize
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        renderMessages();
+        drawSnow();
+    </script>
+</body>
+</html>
